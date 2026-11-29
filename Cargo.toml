@@ -6,6 +6,8 @@ license = "MIT OR Apache-2.0"
 description = """\
 The TCSpecial examples in a web page: tcspecial, tcs-sim and tcs-moc built \
 for WebAssembly, on tcsos's browser substitutes"""
+# The examples, built for a web page: never published on crates.io.
+publish = false
 
 [lib]
 crate-type = ["cdylib"]
