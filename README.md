@@ -32,3 +32,20 @@ See [Running TCS in a Browser](docs/manual.html), the manual
 index.html is made from this file, and tcs-helpers' pre-commit hook,
 which `make hooks` turns on, makes it again with each commit that
 changes README.md.
+
+## See also
+
+- [TCSpecial](https://vomlehn.github.io/tcspecial/): flight software that
+  relays commands and telemetry between an operations center and a
+  vehicle's devices, whose examples this page runs; tcswebasm is one of
+  the TCS projects around it.
+- [tcspecial](https://vomlehn.github.io/tcspecial/docs/tcspecial.html),
+  the flight software, and tcsos, the operating system it asks for
+  files, sockets, processes and time, whose browser substitutes the
+  page runs on.
+- [tcs-sim](https://vomlehn.github.io/tcspecial/docs/tcs-sim.html), the
+  device simulator, and
+  [tcs-moc](https://vomlehn.github.io/tcspecial/docs/tcs-moc.html), the
+  simulated operations center.
+- [The TCSpecial examples](https://vomlehn.github.io/tcspecial/examples/index.html),
+  among them the lander and the beacon this page uses.
