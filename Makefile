@@ -9,13 +9,17 @@
 #                Chrome, CHROME naming it where google-chrome is not it
 #   make html    write index.html from README.md, and docs/manual.html
 #                from docs/manual.rst
-#   make check   fail where either page is behind its source
+#   make check   fail where either page is behind its source, or a TCS
+#                crate is not the release set's (make release-set)
+#   make whole-set
+#                check the page builds against the TCS checkouts beside
+#                this, rather than crates.io
 #   make hooks   have git run tcs-helpers' pre-commit hook here, which
 #                rebuilds index.html or docs/manual.html with each commit
 #                that changes its source, and adds it to the commit
 
 TCS_HELPERS ?= ../tcs-helpers
-TCS_HELPERS_REQUIRED := 0.13.0
+TCS_HELPERS_REQUIRED := 0.16.0
 
 # Threads: atomic instructions, and memory the page's workers share, which
 # the linker makes only when told, with the thread-local storage each
@@ -63,8 +67,32 @@ index.html: README.md
 		--metadata pagetitle=tcswebasm README.md -o index.html
 
 .PHONY: check
-check: rust-current
+check: rust-current release-set
 	$(TCS_HELPERS)/bin/html-pages check . docs
+
+# Fail where a TCS deliverable this is built from is at another version
+# than tcs-helpers' release set's, or taken from a checkout of another
+# project: see "The release set" in tcs-helpers' README. tcspecial and
+# tcsos are taken from the tcspecial checkout beside this, which the page
+# is built from, until they are on crates.io; each is warned of until then.
+UNPUBLISHED := until tcspecial 0.1.0 is on crates.io
+.PHONY: release-set
+release-set: tcs-helpers
+	$(TCS_HELPERS)/bin/release-set \
+		--except 'tcspecial=$(UNPUBLISHED)' \
+		--except 'tcsos=$(UNPUBLISHED)'
+
+# Check that the page builds against the TCS checkouts beside it, every
+# crate of the release set patched to its checkout, rather than crates.io,
+# for the browser, as make build builds it: see
+# "Testing the set before it is published" in tcs-helpers' README.
+WHOLE_SET_HOME := $(CURDIR)/target/whole-set
+.PHONY: whole-set
+whole-set: tcs-helpers
+	$(TCS_HELPERS)/bin/release-set --cargo-home $(WHOLE_SET_HOME)
+	CARGO_HOME=$(WHOLE_SET_HOME) TIMER_RESOLUTION=1 \
+		RUSTFLAGS='$(RUSTFLAGS_THREADS)' cargo +$(NIGHTLY) check \
+		--release --target $(TARGET) -Z build-std=std,panic_abort
 
 # Stop, saying what to do, unless the tcs-helpers checkout is there and
 # at least TCS_HELPERS_REQUIRED.
