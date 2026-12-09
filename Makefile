@@ -19,7 +19,7 @@
 #                that changes its source, and adds it to the commit
 
 TCS_HELPERS ?= ../tcs-helpers
-TCS_HELPERS_REQUIRED := 0.16.0
+TCS_HELPERS_REQUIRED := 0.17.0
 
 # Threads: atomic instructions, and memory the page's workers share, which
 # the linker makes only when told, with the thread-local storage each
@@ -89,9 +89,9 @@ release-set: tcs-helpers
 WHOLE_SET_HOME := $(CURDIR)/target/whole-set
 .PHONY: whole-set
 whole-set: tcs-helpers
-	$(TCS_HELPERS)/bin/release-set --cargo-home $(WHOLE_SET_HOME)
-	CARGO_HOME=$(WHOLE_SET_HOME) TIMER_RESOLUTION=1 \
-		RUSTFLAGS='$(RUSTFLAGS_THREADS)' cargo +$(NIGHTLY) check \
+	TIMER_RESOLUTION=1 RUSTFLAGS='$(RUSTFLAGS_THREADS)' \
+		$(TCS_HELPERS)/bin/release-set \
+		--cargo-home $(WHOLE_SET_HOME) -- cargo +$(NIGHTLY) check \
 		--release --target $(TARGET) -Z build-std=std,panic_abort
 
 # Stop, saying what to do, unless the tcs-helpers checkout is there and

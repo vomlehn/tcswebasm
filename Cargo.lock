@@ -4566,10 +4566,14 @@ dependencies = [
 [[package]]
 name = "tcscrc"
 version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a8b7a695b2f44a2cdfa856af71973a738bd24fbe0db2e5d74c99553fb386bcba"
 
 [[package]]
 name = "tcslog"
 version = "0.7.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "66d189739ab05456c88639bd5572c6199351391a69e47f2355675782fb08bd9f"
 dependencies = [
  "thiserror 1.0.69",
 ]
@@ -4659,6 +4663,8 @@ dependencies = [
 [[package]]
 name = "tcsxtce"
 version = "0.8.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3f0c475480e18d8c0b8013b557d89fa619c12c63d8cdff1097b71afa019a95df"
 dependencies = [
  "bnum",
  "libm",
@@ -6272,27 +6278,3 @@ dependencies = [
  "syn 3.0.10",
  "winnow",
 ]
-
-[[patch.unused]]
-name = "tcs-diagram"
-version = "0.1.0"
-
-[[patch.unused]]
-name = "tcs-xtce"
-version = "0.8.1"
-
-[[patch.unused]]
-name = "tcs-xtce-format"
-version = "0.8.1"
-
-[[patch.unused]]
-name = "tcsccsds"
-version = "0.3.1"
-
-[[patch.unused]]
-name = "tcslog-tools"
-version = "0.3.1"
-
-[[patch.unused]]
-name = "tcsxtce-parse"
-version = "0.8.1"
