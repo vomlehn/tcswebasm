@@ -73,14 +73,18 @@ check: rust-current release-set
 # Fail where a TCS deliverable this is built from is at another version
 # than tcs-helpers' release set's, or taken from a checkout of another
 # project: see "The release set" in tcs-helpers' README. tcspecial and
-# tcsos are taken from the tcspecial checkout beside this, which the page
-# is built from, until they are on crates.io; each is warned of until then.
-UNPUBLISHED := until tcspecial 0.1.0 is on crates.io
+# tcsos are taken from the tcspecial checkout beside this, though both are
+# on crates.io, and are warned of: the page also builds tcs-sim, tcs-moc
+# and two examples, which are never published and so come from that
+# checkout, and they build on its tcspecial and tcsos. Taking those two
+# from crates.io would build each twice, and tcsos's browser substitutes
+# must be one.
+CHECKOUT := built with tcs-sim and tcs-moc, which come from the checkout
 .PHONY: release-set
 release-set: tcs-helpers
 	$(TCS_HELPERS)/bin/release-set \
-		--except 'tcspecial=$(UNPUBLISHED)' \
-		--except 'tcsos=$(UNPUBLISHED)'
+		--except 'tcspecial=$(CHECKOUT)' \
+		--except 'tcsos=$(CHECKOUT)'
 
 # Check that the page builds against the TCS checkouts beside it, every
 # crate of the release set patched to its checkout, rather than crates.io,
