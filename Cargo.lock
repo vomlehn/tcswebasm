@@ -4557,6 +4557,25 @@ dependencies = [
 ]
 
 [[package]]
+name = "tcs-webasm"
+version = "0.1.0"
+dependencies = [
+ "beacon_example",
+ "console_error_panic_hook",
+ "console_log",
+ "i-slint-backend-winit",
+ "lander-example",
+ "log",
+ "slint",
+ "tcs-moc",
+ "tcs-sim",
+ "tcsos",
+ "tcspecial",
+ "wasm-bindgen",
+ "web-sys",
+]
+
+[[package]]
 name = "tcsapp"
 version = "0.1.0"
 dependencies = [
@@ -4639,25 +4658,6 @@ dependencies = [
  "serde_json",
  "tcsos",
  "tcsprotocol",
-]
-
-[[package]]
-name = "tcswebasm"
-version = "0.1.0"
-dependencies = [
- "beacon_example",
- "console_error_panic_hook",
- "console_log",
- "i-slint-backend-winit",
- "lander-example",
- "log",
- "slint",
- "tcs-moc",
- "tcs-sim",
- "tcsos",
- "tcspecial",
- "wasm-bindgen",
- "web-sys",
 ]
 
 [[package]]

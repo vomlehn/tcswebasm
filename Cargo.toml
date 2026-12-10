@@ -1,5 +1,5 @@
 [package]
-name = "tcswebasm"
+name = "tcs-webasm"
 version = "0.1.0"
 edition = "2021"
 license = "MIT OR Apache-2.0"
@@ -9,6 +9,9 @@ for WebAssembly, on tcsos's browser substitutes"""
 # The examples, built for a web page: never published on crates.io.
 publish = false
 
+# The crate is a demonstration built from TCS tools, so its name has a
+# hyphen after tcs, as every non-operational TCS name does; its library,
+# and so the page's pkg/tcs_webasm.js, takes it with an underscore.
 [lib]
 crate-type = ["cdylib"]
 

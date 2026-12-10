@@ -9,8 +9,10 @@
 #                Chrome, CHROME naming it where google-chrome is not it
 #   make html    write index.html from README.md, and docs/manual.html
 #                from docs/manual.rst
-#   make check   fail where either page is behind its source, or a TCS
-#                crate is not the release set's (make release-set)
+#   make check   fail where either page is behind its source, a TCS crate
+#                is not the release set's (make release-set), or
+#                categories.toml or a crate's name breaks the TCS rules
+#                (make operational-names)
 #   make whole-set
 #                check the page builds against the TCS checkouts beside
 #                this, rather than crates.io
@@ -40,7 +42,7 @@ build:
 	TIMER_RESOLUTION=1 RUSTFLAGS='$(RUSTFLAGS_THREADS)' \
 		cargo +$(NIGHTLY) build --release \
 		--target $(TARGET) -Z build-std=std,panic_abort
-	wasm-bindgen target/$(TARGET)/release/tcswebasm.wasm \
+	wasm-bindgen target/$(TARGET)/release/tcs_webasm.wasm \
 		--out-dir web/pkg --target web
 
 .PHONY: serve
@@ -67,8 +69,15 @@ index.html: README.md
 		--metadata pagetitle=tcswebasm README.md -o index.html
 
 .PHONY: check
-check: rust-current release-set
+check: rust-current release-set operational-names
 	$(TCS_HELPERS)/bin/html-pages check . docs
+
+# Hold categories.toml to the files git tracks, and the crate's name to
+# the category it is in: see "Code categories" and "Operational names" in
+# tcs-helpers' README.
+.PHONY: operational-names
+operational-names: tcs-helpers
+	$(TCS_HELPERS)/bin/operational-names
 
 # Fail where a TCS deliverable this is built from is at another version
 # than tcs-helpers' release set's, or taken from a checkout of another
