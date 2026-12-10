@@ -15,13 +15,54 @@ in it is simulated.
 It is published at https://vomlehn.github.io/tcswebasm/: see
 `Publishing it`_.
 
+Getting started
+===============
+
+#. Open https://vomlehn.github.io/tcswebasm/ in a browser, on a computer
+   or a phone. The browser must allow service workers. The page is checked
+   in Chrome before each publication.
+#. The first time, the page says *Setting up the page* and loads itself
+   again, once: see `Serving it`_ for why. Then the thermostat's windows
+   appear, one under another.
+#. Follow `The thermostat`_'s steps to watch it work, or pick another
+   example from the links at the top of the page.
+#. To see what the programs print, open the browser's console (F12 in
+   most browsers, then *Console*).
+
+Nothing is installed, and closing the page stops everything in it.
+
 What runs
 =========
 
-Five of tcspecial's examples, chosen by the page's address: the
-thermostat, at the page's own address or with ``?example=thermostat``; the
-lunar lander, with ``?example=lander``; the beacon, with
-``?example=beacon``; and two small ones, ``tees`` and ``minimal``. The links at the top of the page switch between them.
+Five of tcspecial's examples, chosen by the page's address. The links at
+the top of the page switch between them.
+
+.. list-table:: The examples the page runs
+   :header-rows: 1
+   :widths: 16 26 58
+
+   * - Example
+     - Address
+     - What it shows
+   * - Thermostat
+     - the page's own, or ``?example=thermostat``
+     - tcspecial holding a zone's temperature in a band with two heaters,
+       commanded from tcs-moc: see `The thermostat`_
+   * - Lunar lander
+     - ``?example=lander``
+     - two tcspecials flying a lander you steer, seen from the ground 1.3 s
+       late: see `The lunar lander`_
+   * - Beacon
+     - ``?example=beacon``
+     - what the ground knows of a vehicle from its beacons alone: see `The
+       beacon`_
+   * - Tees
+     - ``?example=tees``
+     - data copied and dropped aboard: see `The small examples`_
+   * - Minimal
+     - ``?example=minimal``
+     - one device, its telemetry going to the ground: see `The small
+       examples`_
 
 The thermostat
 --------------
@@ -34,7 +75,7 @@ tcs-moc starts tcs-sim and waits for it to say it is ready, then starts
 tcspecial, whose supervisor starts it again as its child, exactly as on
 Linux. Their windows are drawn in the page, one under another:
 
-* tcs-sim's, with a panel for each simulated payload: the three
+* tcs-sim's, with a panel for each simulated device: the three
   temperature sensors and the two heaters.
 * tcs-moc's, with the command link, the beacon and a panel for each data
   handler.
@@ -44,7 +85,7 @@ To watch the thermostat work:
 
 #. In tcs-moc's window, press **Connect**. tcspecial answers with its
    configuration's checksum, which matches the window's.
-#. In tcs-sim's window, press **Enable** on each payload: the sensors start
+#. In tcs-sim's window, press **Enable** on each device: the sensors start
    reporting and the heaters can be driven.
 #. In tcs-moc's window, press **Enable** on each data handler. Readings
    arrive in the panels, and the plot draws the temperature, which tcspecial
@@ -64,9 +105,9 @@ The small examples
 
 ``?example=tees`` and ``?example=minimal`` run tcs-moc on those examples
 exactly as the thermostat runs, and are watched the same way: Connect,
-Enable each payload in tcs-sim's window, and Enable each data handler in
+Enable each device in tcs-sim's window, and Enable each data handler in
 tcs-moc's. ``tees`` copies a command back to the ground, copies a reading
-aboard and drops data; ``minimal`` is one payload whose telemetry goes to
+aboard and drops data; ``minimal`` is one device whose telemetry goes to
 the ground. See tcspecial's ``examples/README.md`` for each.
 
 The other examples need what a page has not got: a kernel device (gpio,
@@ -90,7 +131,7 @@ between the Moon and the Earth. Two windows are drawn:
 
 * tcs-sim's, with the lander's pane -- the landscape, the lander, its
   values and the joystick it is flown with -- and a panel for each
-  simulated payload.
+  simulated device.
 * lander-station's, with the lander as the vehicles report it: the same
   landscape, the stars as lander-a sends them down, the lander where it was
   last said to be, carried on between reports, its values, its fuel, the
@@ -112,6 +153,70 @@ To fly it:
    lander flies.
 
 What each program prints is in the browser's console.
+
+On a phone
+==========
+
+Each window is scaled down to fit the screen, and the page scrolls from
+one window to the next. tcs-sim's window, in the lander example, is scaled
+so that its lander pane fits -- the picture, the values, the joystick and
+the buttons -- and its device panels are beside it, a sideways swipe away.
+A swipe anywhere scrolls, but one that starts on the joystick, which flies
+the lander. A window says which part of it must fit, and which keeps its
+touches, with tcs-ui's ``windows::regions``.
+
+What a page cannot do
+=====================
+
+* Lock memory into RAM. The page starts tcspecial with ``--no-memlock``, as
+  a desk whose limit on locked memory is too small does. On Linux tcspecial
+  locks its memory as always.
+* Reach hardware. GPIO lines, I2C devices and SPI peripherals are reached
+  only where they are simulated, at their ``sim_address``. Unix-domain
+  sockets, and the ``process`` computation, which runs a program of its
+  own, are Linux's alone.
+* Keep a telemetry log. tcslog, which writes it, is built on the standard
+  library's files and clock, so the page takes the ``log`` section out of
+  the configurations it loads.
+* Close a window from its frame. A page's windows have no title bar:
+  tcs-moc's **Quit** ends the run, as on Linux.
+* Recover from a panic. A page's WebAssembly cannot unwind, so a panic in
+  any program ends the page.
+
+Troubleshooting
+===============
+
+The page stays on "Setting up the page"
+  The page says *Setting up the page; if nothing appears, load it again.
+  This browser must allow service workers, which a private window may
+  not.* It is waiting for its service worker, which it needs to share
+  memory between its threads (see `Serving it`_). Load the page again. If
+  the message stays, open the page in an ordinary window rather than a
+  private one, or in another browser. The console may say why, on a line
+  starting ``coi.js:``.
+
+The windows are there, but no readings arrive
+  Nothing is enabled until you enable it. Press **Connect** in tcs-moc's
+  window, **Enable** on each device in tcs-sim's, and **Enable** on each
+  data handler in tcs-moc's, as `The thermostat`_ says.
+
+The lander crashes as soon as the page opens
+  It starts falling before anyone flies it, so the first flight always
+  crashes. It starts again by itself; press **Autoland** or take the
+  joystick, as `The lunar lander`_ says.
+
+Everything stops
+  When the console shows ``panicked at`` with a file and line, a program
+  panicked, which ends the whole page: see `What a page cannot
+  do`_. Load the page again. If it happens again, report it at
+  https://github.com/vomlehn/tcswebasm/issues with the console's text
+  from ``panicked at`` on.
+
+``make check`` stops, naming tcs-helpers
+  It says *No tcs-helpers checkout at ...: clone
+  https://github.com/vomlehn/tcs-helpers beside this repository, or set
+  TCS_HELPERS to where it is.* Clone tcs-helpers beside this repository,
+  as the message says.
 
 How the programs run in a page
 ==============================
@@ -159,37 +264,14 @@ Files
   before anything starts; what the programs write is kept for as long as
   the page is open.
 
-On a phone
-==========
+Building from the source
+========================
 
-Each window is scaled down to fit the screen, and the page scrolls from
-one window to the next. tcs-sim's window, in the lander example, is scaled
-so that its lander pane fits -- the picture, the values, the joystick and
-the buttons -- and its payload panels are beside it, a sideways swipe away.
-A swipe anywhere scrolls, but one that starts on the joystick, which flies
-the lander. A window says which part of it must fit, and which keeps its
-touches, with tcs-ui's ``windows::regions``.
-
-What a page cannot do
-=====================
-
-* Lock memory into RAM. The page starts tcspecial with ``--no-memlock``, as
-  a desk whose limit on locked memory is too small does. On Linux tcspecial
-  locks its memory as always.
-* Reach hardware. GPIO lines, I2C devices and SPI peripherals are reached
-  only where they are simulated, at their ``sim_address``. Unix-domain
-  sockets, and the ``process`` computation, which runs a program of its
-  own, are Linux's alone.
-* Keep a telemetry log. tcslog, which writes it, is built on the standard
-  library's files and clock, so the page takes the ``log`` section out of
-  the configurations it loads.
-* Close a window from its frame. A page's windows have no title bar:
-  tcs-moc's **Quit** ends the run, as on Linux.
-* Recover from a panic. A page's WebAssembly cannot unwind, so a panic in
-  any program ends the page.
+Only for changing the page or running it from your own machine; opening
+the published page needs none of this.
 
 Building it
-===========
+-----------
 
 It needs tcspecial's repository beside this one, nightly Rust with the
 standard library's source and the WebAssembly target, and the
@@ -208,7 +290,7 @@ instructions and shared memory, which ``-Z build-std`` does. The page and
 its WebAssembly are in ``web/``.
 
 Serving it
-==========
+----------
 
 .. code-block:: console
 
@@ -229,7 +311,7 @@ up. A browser that refuses service workers, as some private windows do,
 cannot run the page from such a server.
 
 Publishing it
-=============
+-------------
 
 ``.github/workflows/pages.yml`` builds the page on GitHub and publishes
 ``web/`` as the repository's GitHub Pages site on every push to main. It

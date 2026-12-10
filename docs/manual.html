@@ -375,12 +375,66 @@ in it is simulated.</p>
 <p>It is published at <a class="reference external" href="https://vomlehn.github.io/tcswebasm/">https://vomlehn.github.io/tcswebasm/</a>: see
 <a class="reference internal" href="#publishing-it">Publishing it</a>.</p>
 </div>
+<div class="section" id="getting-started">
+<h1>Getting started</h1>
+<ol class="arabic simple">
+<li>Open <a class="reference external" href="https://vomlehn.github.io/tcswebasm/">https://vomlehn.github.io/tcswebasm/</a> in a browser, on a computer
+or a phone. The browser must allow service workers. The page is checked
+in Chrome before each publication.</li>
+<li>The first time, the page says <em>Setting up the page</em> and loads itself
+again, once: see <a class="reference internal" href="#serving-it">Serving it</a> for why. Then the thermostat's windows
+appear, one under another.</li>
+<li>Follow <a class="reference internal" href="#the-thermostat">The thermostat</a>'s steps to watch it work, or pick another
+example from the links at the top of the page.</li>
+<li>To see what the programs print, open the browser's console (F12 in
+most browsers, then <em>Console</em>).</li>
+</ol>
+<p>Nothing is installed, and closing the page stops everything in it.</p>
+</div>
 <div class="section" id="what-runs">
 <h1>What runs</h1>
-<p>Five of tcspecial's examples, chosen by the page's address: the
-thermostat, at the page's own address or with <tt class="docutils literal"><span class="pre">?example=thermostat</span></tt>; the
-lunar lander, with <tt class="docutils literal"><span class="pre">?example=lander</span></tt>; the beacon, with
-<tt class="docutils literal"><span class="pre">?example=beacon</span></tt>; and two small ones, <tt class="docutils literal">tees</tt> and <tt class="docutils literal">minimal</tt>. The links at the top of the page switch between them.</p>
+<p>Five of tcspecial's examples, chosen by the page's address. The links at
+the top of the page switch between them.</p>
+<table border="1" class="docutils">
+<caption>The examples the page runs</caption>
+<colgroup>
+<col width="16%" />
+<col width="26%" />
+<col width="58%" />
+</colgroup>
+<thead valign="bottom">
+<tr><th class="head">Example</th>
+<th class="head">Address</th>
+<th class="head">What it shows</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr><td>Thermostat</td>
+<td>the page's own, or <tt class="docutils literal"><span class="pre">?example=thermostat</span></tt></td>
+<td>tcspecial holding a zone's temperature in a band with two heaters,
+commanded from tcs-moc: see <a class="reference internal" href="#the-thermostat">The thermostat</a></td>
+</tr>
+<tr><td>Lunar lander</td>
+<td><tt class="docutils literal"><span class="pre">?example=lander</span></tt></td>
+<td>two tcspecials flying a lander you steer, seen from the ground 1.3 s
+late: see <a class="reference internal" href="#the-lunar-lander">The lunar lander</a></td>
+</tr>
+<tr><td>Beacon</td>
+<td><tt class="docutils literal"><span class="pre">?example=beacon</span></tt></td>
+<td>what the ground knows of a vehicle from its beacons alone: see <a class="reference internal" href="#the-beacon">The
+beacon</a></td>
+</tr>
+<tr><td>Tees</td>
+<td><tt class="docutils literal"><span class="pre">?example=tees</span></tt></td>
+<td>data copied and dropped aboard: see <a class="reference internal" href="#the-small-examples">The small examples</a></td>
+</tr>
+<tr><td>Minimal</td>
+<td><tt class="docutils literal"><span class="pre">?example=minimal</span></tt></td>
+<td>one device, its telemetry going to the ground: see <a class="reference internal" href="#the-small-examples">The small
+examples</a></td>
+</tr>
+</tbody>
+</table>
 <div class="section" id="the-thermostat">
 <h2>The thermostat</h2>
 <p>The thermostat example, as <tt class="docutils literal">make runmocy
@@ -391,7 +445,7 @@ tcs-moc starts tcs-sim and waits for it to say it is ready, then starts
 tcspecial, whose supervisor starts it again as its child, exactly as on
 Linux. Their windows are drawn in the page, one under another:</p>
 <ul class="simple">
-<li>tcs-sim's, with a panel for each simulated payload: the three
+<li>tcs-sim's, with a panel for each simulated device: the three
 temperature sensors and the two heaters.</li>
 <li>tcs-moc's, with the command link, the beacon and a panel for each data
 handler.</li>
@@ -401,7 +455,7 @@ handler.</li>
 <ol class="arabic simple">
 <li>In tcs-moc's window, press <strong>Connect</strong>. tcspecial answers with its
 configuration's checksum, which matches the window's.</li>
-<li>In tcs-sim's window, press <strong>Enable</strong> on each payload: the sensors start
+<li>In tcs-sim's window, press <strong>Enable</strong> on each device: the sensors start
 reporting and the heaters can be driven.</li>
 <li>In tcs-moc's window, press <strong>Enable</strong> on each data handler. Readings
 arrive in the panels, and the plot draws the temperature, which tcspecial
@@ -420,9 +474,9 @@ Press <strong>Start tcspecial</strong> and the beacons arrive, the indicator lit
 <h2>The small examples</h2>
 <p><tt class="docutils literal"><span class="pre">?example=tees</span></tt> and <tt class="docutils literal"><span class="pre">?example=minimal</span></tt> run tcs-moc on those examples
 exactly as the thermostat runs, and are watched the same way: Connect,
-Enable each payload in tcs-sim's window, and Enable each data handler in
+Enable each device in tcs-sim's window, and Enable each data handler in
 tcs-moc's. <tt class="docutils literal">tees</tt> copies a command back to the ground, copies a reading
-aboard and drops data; <tt class="docutils literal">minimal</tt> is one payload whose telemetry goes to
+aboard and drops data; <tt class="docutils literal">minimal</tt> is one device whose telemetry goes to
 the ground. See tcspecial's <tt class="docutils literal">examples/README.md</tt> for each.</p>
 <p>The other examples need what a page has not got: a kernel device (gpio,
 can, iio), a serial line (battery), or a program in Python (consolidator,
@@ -444,7 +498,7 @@ between the Moon and the Earth. Two windows are drawn:</p>
 <ul class="simple">
 <li>tcs-sim's, with the lander's pane -- the landscape, the lander, its
 values and the joystick it is flown with -- and a panel for each
-simulated payload.</li>
+simulated device.</li>
 <li>lander-station's, with the lander as the vehicles report it: the same
 landscape, the stars as lander-a sends them down, the lander where it was
 last said to be, carried on between reports, its values, its fuel, the
@@ -467,6 +521,67 @@ lander flies.</li>
 </ol>
 <p>What each program prints is in the browser's console.</p>
 </div>
+</div>
+<div class="section" id="on-a-phone">
+<h1>On a phone</h1>
+<p>Each window is scaled down to fit the screen, and the page scrolls from
+one window to the next. tcs-sim's window, in the lander example, is scaled
+so that its lander pane fits -- the picture, the values, the joystick and
+the buttons -- and its device panels are beside it, a sideways swipe away.
+A swipe anywhere scrolls, but one that starts on the joystick, which flies
+the lander. A window says which part of it must fit, and which keeps its
+touches, with tcs-ui's <tt class="docutils literal"><span class="pre">windows::regions</span></tt>.</p>
+</div>
+<div class="section" id="what-a-page-cannot-do">
+<h1>What a page cannot do</h1>
+<ul class="simple">
+<li>Lock memory into RAM. The page starts tcspecial with <tt class="docutils literal"><span class="pre">--no-memlock</span></tt>, as
+a desk whose limit on locked memory is too small does. On Linux tcspecial
+locks its memory as always.</li>
+<li>Reach hardware. GPIO lines, I2C devices and SPI peripherals are reached
+only where they are simulated, at their <tt class="docutils literal">sim_address</tt>. Unix-domain
+sockets, and the <tt class="docutils literal">process</tt> computation, which runs a program of its
+own, are Linux's alone.</li>
+<li>Keep a telemetry log. tcslog, which writes it, is built on the standard
+library's files and clock, so the page takes the <tt class="docutils literal">log</tt> section out of
+the configurations it loads.</li>
+<li>Close a window from its frame. A page's windows have no title bar:
+tcs-moc's <strong>Quit</strong> ends the run, as on Linux.</li>
+<li>Recover from a panic. A page's WebAssembly cannot unwind, so a panic in
+any program ends the page.</li>
+</ul>
+</div>
+<div class="section" id="troubleshooting">
+<h1>Troubleshooting</h1>
+<dl class="docutils">
+<dt>The page stays on &quot;Setting up the page&quot;</dt>
+<dd>The page says <em>Setting up the page; if nothing appears, load it again.
+This browser must allow service workers, which a private window may
+not.</em> It is waiting for its service worker, which it needs to share
+memory between its threads (see <a class="reference internal" href="#serving-it">Serving it</a>). Load the page again. If
+the message stays, open the page in an ordinary window rather than a
+private one, or in another browser. The console may say why, on a line
+starting <tt class="docutils literal">coi.js:</tt>.</dd>
+<dt>The windows are there, but no readings arrive</dt>
+<dd>Nothing is enabled until you enable it. Press <strong>Connect</strong> in tcs-moc's
+window, <strong>Enable</strong> on each device in tcs-sim's, and <strong>Enable</strong> on each
+data handler in tcs-moc's, as <a class="reference internal" href="#the-thermostat">The thermostat</a> says.</dd>
+<dt>The lander crashes as soon as the page opens</dt>
+<dd>It starts falling before anyone flies it, so the first flight always
+crashes. It starts again by itself; press <strong>Autoland</strong> or take the
+joystick, as <a class="reference internal" href="#the-lunar-lander">The lunar lander</a> says.</dd>
+<dt>Everything stops</dt>
+<dd>When the console shows <tt class="docutils literal">panicked at</tt> with a file and line, a program
+panicked, which ends the whole page: see <a class="reference internal" href="#what-a-page-cannot-do">What a page cannot
+do</a>. Load the page again. If it happens again, report it at
+<a class="reference external" href="https://github.com/vomlehn/tcswebasm/issues">https://github.com/vomlehn/tcswebasm/issues</a> with the console's text
+from <tt class="docutils literal">panicked at</tt> on.</dd>
+<dt><tt class="docutils literal">make check</tt> stops, naming tcs-helpers</dt>
+<dd>It says <em>No tcs-helpers checkout at ...: clone
+https://github.com/vomlehn/tcs-helpers beside this repository, or set
+TCS_HELPERS to where it is.</em> Clone tcs-helpers beside this repository,
+as the message says.</dd>
+</dl>
 </div>
 <div class="section" id="how-the-programs-run-in-a-page">
 <h1>How the programs run in a page</h1>
@@ -509,37 +624,12 @@ before anything starts; what the programs write is kept for as long as
 the page is open.</dd>
 </dl>
 </div>
-<div class="section" id="on-a-phone">
-<h1>On a phone</h1>
-<p>Each window is scaled down to fit the screen, and the page scrolls from
-one window to the next. tcs-sim's window, in the lander example, is scaled
-so that its lander pane fits -- the picture, the values, the joystick and
-the buttons -- and its payload panels are beside it, a sideways swipe away.
-A swipe anywhere scrolls, but one that starts on the joystick, which flies
-the lander. A window says which part of it must fit, and which keeps its
-touches, with tcs-ui's <tt class="docutils literal"><span class="pre">windows::regions</span></tt>.</p>
-</div>
-<div class="section" id="what-a-page-cannot-do">
-<h1>What a page cannot do</h1>
-<ul class="simple">
-<li>Lock memory into RAM. The page starts tcspecial with <tt class="docutils literal"><span class="pre">--no-memlock</span></tt>, as
-a desk whose limit on locked memory is too small does. On Linux tcspecial
-locks its memory as always.</li>
-<li>Reach hardware. GPIO lines, I2C devices and SPI peripherals are reached
-only where they are simulated, at their <tt class="docutils literal">sim_address</tt>. Unix-domain
-sockets, and the <tt class="docutils literal">process</tt> computation, which runs a program of its
-own, are Linux's alone.</li>
-<li>Keep a telemetry log. tcslog, which writes it, is built on the standard
-library's files and clock, so the page takes the <tt class="docutils literal">log</tt> section out of
-the configurations it loads.</li>
-<li>Close a window from its frame. A page's windows have no title bar:
-tcs-moc's <strong>Quit</strong> ends the run, as on Linux.</li>
-<li>Recover from a panic. A page's WebAssembly cannot unwind, so a panic in
-any program ends the page.</li>
-</ul>
-</div>
+<div class="section" id="building-from-the-source">
+<h1>Building from the source</h1>
+<p>Only for changing the page or running it from your own machine; opening
+the published page needs none of this.</p>
 <div class="section" id="building-it">
-<h1>Building it</h1>
+<h2>Building it</h2>
 <p>It needs tcspecial's repository beside this one, nightly Rust with the
 standard library's source and the WebAssembly target, and the
 <tt class="docutils literal"><span class="pre">wasm-bindgen</span></tt> command at the version the crate pins:</p>
@@ -555,7 +645,7 @@ instructions and shared memory, which <tt class="docutils literal"><span class="
 its WebAssembly are in <tt class="docutils literal">web/</tt>.</p>
 </div>
 <div class="section" id="serving-it">
-<h1>Serving it</h1>
+<h2>Serving it</h2>
 <pre class="code console literal-block">
 <span class="generic prompt">$ </span>make<span class="whitespace"> </span>serve
 </pre>
@@ -573,7 +663,7 @@ up. A browser that refuses service workers, as some private windows do,
 cannot run the page from such a server.</p>
 </div>
 <div class="section" id="publishing-it">
-<h1>Publishing it</h1>
+<h2>Publishing it</h2>
 <p><tt class="docutils literal">.github/workflows/pages.yml</tt> builds the page on GitHub and publishes
 <tt class="docutils literal">web/</tt> as the repository's GitHub Pages site on every push to main. It
 builds from tcspecial's main, checked out beside this repository, with
@@ -597,6 +687,7 @@ built:</p>
 <pre class="code console literal-block">
 <span class="generic prompt">$ </span>make<span class="whitespace"> </span>page-check
 </pre>
+</div>
 </div>
 </div>
 </body>

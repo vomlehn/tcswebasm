@@ -193,9 +193,17 @@ href="https://vomlehn.github.io/tcswebasm/?example=minimal">minimal</a>,
 two small ones</li>
 </ul>
 <p>The links at the top of the page switch between them.</p>
+<p>Nothing is installed: the page runs in the browser, which must allow
+service workers, and closing it stops everything in it. The page is a
+demonstration, everything in it simulated, and not for flying.</p>
+<h1 id="documentation">Documentation</h1>
+<p><a href="docs/manual.html">Running TCS in a Browser</a>, the manual
+(<a href="docs/manual.rst">its source</a>), says what each example shows
+and how to watch it, what a page cannot do, what to do when something
+goes wrong, and how the programs run in a page.</p>
 <h1 id="building-it">Building it</h1>
-<p>See <a href="docs/manual.html">Running TCS in a Browser</a>, the
-manual (<a href="docs/manual.rst">its source</a>).</p>
+<p>Only for changing the page or running it on your own machine; the
+manual’s “Building from the source” gives what it needs.</p>
 <pre><code>make build   # nightly Rust: see the manual
 make serve   # then open http://127.0.0.1:8000
 make page-check  # headless Chrome sees each example start
@@ -203,6 +211,10 @@ make html    # index.html and docs/manual.html, from their sources</code></pre>
 <p>index.html is made from this file, and tcs-helpers’ pre-commit hook,
 which <code>make hooks</code> turns on, makes it again with each commit
 that changes README.md.</p>
+<h1 id="license">License</h1>
+<p>Licensed under either of the Apache License, Version 2.0, in
+<code>LICENSE-APACHE</code>, or the MIT license, in
+<code>LICENSE-MIT</code>, at your option.</p>
 <h1 id="see-also">See also</h1>
 <ul>
 <li><a href="https://vomlehn.github.io/tcspecial/">TCSpecial</a>: flight
