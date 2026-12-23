@@ -34,7 +34,7 @@ Nothing is installed, and closing the page stops everything in it.
 What runs
 =========
 
-Five of tcspecial's examples, chosen by the page's address. The links at
+Six of tcspecial's examples, chosen by the page's address. The links at
 the top of the page switch between them.
 
 .. list-table:: The examples the page runs
@@ -52,6 +52,10 @@ the top of the page switch between them.
      - ``?example=lander``
      - two tcspecials flying a lander you steer, seen from the ground 1.3 s
        late: see `The lunar lander`_
+   * - Xmas Lander
+     - ``?example=xmas-lander``
+     - the lunar lander as Santa's sleigh, with a pad twice as wide and
+       landing limits twice as forgiving: see `Xmas Lander`_
    * - Beacon
      - ``?example=beacon``
      - what the ground knows of a vehicle from its beacons alone: see `The
@@ -153,6 +157,20 @@ To fly it:
    lander flies.
 
 What each program prints is in the browser's console.
+
+Xmas Lander
+-----------
+
+``?example=xmas-lander`` runs the lunar lander as Santa's sleigh: the
+same two tcspecials, ``lander-a`` and ``lander-b``, and the same
+lander-station, started from tcspecial's
+``examples/xmas-lander/xmas-lander-sim.yaml`` rather than the lander's
+own simulator file, as ``make run-xmas-lander-station`` does on Linux.
+That file draws the lander as a sleigh with Santa in it, sparkles where
+the engine and thrusters fire, and a crash as scattered presents. Its
+pad is twice as wide as the lunar lander's, 180 m, and it lands at up to
+twice the lunar lander's speeds: 12.2 m/s down and 4.88 m/s across. It
+is flown, and starts again, exactly as `The lunar lander`_ says.
 
 On a phone
 ==========

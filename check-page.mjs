@@ -20,6 +20,7 @@ import puppeteer from "puppeteer-core";
 const EXAMPLES = {
 	thermostat: 3,
 	lander: 2,
+	"xmas-lander": 2,
 	beacon: 1,
 	tees: 2,
 	minimal: 2,
