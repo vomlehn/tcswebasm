@@ -6,7 +6,8 @@
 // So this file is two things. Loaded by the page, it installs itself as the
 // page's service worker and loads the page again, once, through it. Run as
 // that service worker, it adds the two headers to everything the page and
-// its workers fetch.
+// its workers fetch, and has the browser check the page's own files with
+// the server rather than use a cached copy unchecked.
 
 if (typeof window === "undefined") {
 	self.addEventListener("install", () => self.skipWaiting());
@@ -19,7 +20,8 @@ if (typeof window === "undefined") {
 
 /**
  * Answers a fetch with what the server answered, plus the headers that
- * isolate the page.
+ * isolate the page: for the page's own files, checked with the server
+ * first.
  *
  * @param {FetchEvent} event  What the page or a worker fetched.
  */
@@ -30,7 +32,7 @@ function isolate(event) {
 	    request.mode !== "same-origin") {
 		return;
 	}
-	event.respondWith(fetch(request).then((response) => {
+	event.respondWith(fetch(revalidated(request)).then((response) => {
 		// Opaque, from another site: nothing to add to.
 		if (response.status === 0) {
 			return response;
@@ -45,6 +47,30 @@ function isolate(event) {
 			headers: headers,
 		});
 	}));
+}
+
+/**
+ * The request to send for one of the page's own files, so that what the
+ * browser has cached is checked with the server before it is used.
+ *
+ * The page's files keep their names from one publication to the next, and
+ * GitHub Pages lets a browser keep each for ten minutes unchecked; a page
+ * published in that time would be put together from new files and old,
+ * such as a new index.html with WebAssembly from before, which runs the
+ * wrong example or none. Checked, an unchanged file costs a short "not
+ * modified" answer, and a changed one is fetched again.
+ *
+ * @param {Request} request  What the page or a worker fetched.
+ * @return {Request} It, asked to be checked where it is one of the page's
+ *                   own files and would otherwise be taken from the cache
+ *                   unchecked; as it was otherwise.
+ */
+function revalidated(request) {
+	if (request.method !== "GET" || request.cache !== "default" ||
+	    new URL(request.url).origin !== self.location.origin) {
+		return request;
+	}
+	return new Request(request, { cache: "no-cache" });
 }
 
 /**
