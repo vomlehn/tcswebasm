@@ -393,7 +393,7 @@ most browsers, then <em>Console</em>).</li>
 </div>
 <div class="section" id="what-runs">
 <h1>What runs</h1>
-<p>Five of tcspecial's examples, chosen by the page's address. The links at
+<p>Six of tcspecial's examples, chosen by the page's address. The links at
 the top of the page switch between them.</p>
 <table border="1" class="docutils">
 <caption>The examples the page runs</caption>
@@ -418,6 +418,11 @@ commanded from tcs-moc: see <a class="reference internal" href="#the-thermostat"
 <td><tt class="docutils literal"><span class="pre">?example=lander</span></tt></td>
 <td>two tcspecials flying a lander you steer, seen from the ground 1.3 s
 late: see <a class="reference internal" href="#the-lunar-lander">The lunar lander</a></td>
+</tr>
+<tr><td>Xmas Lander</td>
+<td><tt class="docutils literal"><span class="pre">?example=xmas-lander</span></tt></td>
+<td>the lunar lander as Santa's sleigh, with a pad twice as wide and
+landing limits twice as forgiving: see <a class="reference internal" href="#xmas-lander">Xmas Lander</a></td>
 </tr>
 <tr><td>Beacon</td>
 <td><tt class="docutils literal"><span class="pre">?example=beacon</span></tt></td>
@@ -520,6 +525,19 @@ autopilot gives up while the lander lies crashed, so press it while the
 lander flies.</li>
 </ol>
 <p>What each program prints is in the browser's console.</p>
+</div>
+<div class="section" id="xmas-lander">
+<h2>Xmas Lander</h2>
+<p><tt class="docutils literal"><span class="pre">?example=xmas-lander</span></tt> runs the lunar lander as Santa's sleigh: the
+same two tcspecials, <tt class="docutils literal"><span class="pre">lander-a</span></tt> and <tt class="docutils literal"><span class="pre">lander-b</span></tt>, and the same
+lander-station, started from tcspecial's
+<tt class="docutils literal"><span class="pre">examples/xmas-lander/xmas-lander-sim.yaml</span></tt> rather than the lander's
+own simulator file, as <tt class="docutils literal">make <span class="pre">run-xmas-lander-station</span></tt> does on Linux.
+That file draws the lander as a sleigh with Santa in it, sparkles where
+the engine and thrusters fire, and a crash as scattered presents. Its
+pad is twice as wide as the lunar lander's, 180 m, and it lands at up to
+twice the lunar lander's speeds: 12.2 m/s down and 4.88 m/s across. It
+is flown, and starts again, exactly as <a class="reference internal" href="#the-lunar-lander">The lunar lander</a> says.</p>
 </div>
 </div>
 <div class="section" id="on-a-phone">

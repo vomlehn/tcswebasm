@@ -12,6 +12,8 @@ or go straight to one:
 
 - [The thermostat](https://vomlehn.github.io/tcswebasm/?example=thermostat)
 - [The lunar lander](https://vomlehn.github.io/tcswebasm/?example=lander)
+- [Xmas Lander](https://vomlehn.github.io/tcswebasm/?example=xmas-lander),
+  the lander as Santa's sleigh
 - [The beacon](https://vomlehn.github.io/tcswebasm/?example=beacon)
 - [tees](https://vomlehn.github.io/tcswebasm/?example=tees) and
   [minimal](https://vomlehn.github.io/tcswebasm/?example=minimal), two

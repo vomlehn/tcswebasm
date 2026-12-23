@@ -84,6 +84,12 @@ const FILES: &[(&str, &str)] = &[
         include_str!("../../tcspecial/examples/lander-common/lander-sim.yaml"),
     ),
     (
+        "/examples/xmas-lander/xmas-lander-sim.yaml",
+        include_str!(
+            "../../tcspecial/examples/xmas-lander/xmas-lander-sim.yaml"
+        ),
+    ),
+    (
         "/examples/beacon/beacon.ytcs",
         include_str!("../../tcspecial/examples/beacon/beacon.ytcs"),
     ),
@@ -295,6 +301,14 @@ const EXAMPLES: &[Example] = &[
     Example {
         name: "lander",
         command: &["/bin/lander-station", "--no-memlock"],
+    },
+    Example {
+        name: "xmas-lander",
+        command: &[
+            "/bin/lander-station",
+            "--no-memlock",
+            "--simulator=/examples/xmas-lander/xmas-lander-sim.yaml",
+        ],
     },
     Example {
         name: "beacon",
