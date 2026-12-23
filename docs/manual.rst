@@ -35,7 +35,9 @@ What runs
 =========
 
 Six of tcspecial's examples, chosen by the page's address. The links at
-the top of the page switch between them.
+the top of the page switch between them. An address naming an example
+the page does not run, or naming one twice, runs nothing: the page says
+so in place of the example's description, and lists the names it runs.
 
 .. list-table:: The examples the page runs
    :header-rows: 1
@@ -213,6 +215,20 @@ The page stays on "Setting up the page"
   private one, or in another browser. The console may say why, on a line
   starting ``coi.js:``.
 
+The page shows no windows, and says *There is no example "NAME" here*
+  The address's ``?example=`` names an example the page does not run,
+  often through a typing mistake or an old link. Pick one from the links
+  at the top of the page; the message lists the names. *The address
+  names an example more than once* means ``example=`` appears twice in
+  the address: keep one.
+
+The page looks like an older version of itself
+  The page's service worker has the browser check each of the page's
+  files with the server before using a cached copy, so a page published
+  since it was last loaded is fetched whole (see `Serving it`_). A
+  browser that has not loaded the page since this was added still has
+  the older service worker for one load: load the page again.
+
 The windows are there, but no readings arrive
   Nothing is enabled until you enable it. Press **Connect** in tcs-moc's
   window, **Enable** on each device in tcs-sim's, and **Enable** on each
@@ -325,7 +341,15 @@ GitHub Pages, still works: ``web/coi.js``, which the page loads first,
 installs itself as the page's service worker and loads the page again
 through it, once; the service worker adds the two headers to everything
 the page and its workers fetch. Until then the page says it is setting
-up. A browser that refuses service workers, as some private windows do,
+up.
+
+The service worker also has the browser check each of the page's own
+files with the server before using a copy it cached: an unchanged file
+costs a short "not modified" answer. The files keep their names from one
+publication to the next, and GitHub Pages lets a browser keep each for
+ten minutes without checking, so without this a page published in that
+time could be put together from new files and old, such as a new
+``index.html`` with the WebAssembly from before. A browser that refuses service workers, as some private windows do,
 cannot run the page from such a server.
 
 Publishing it
@@ -347,7 +371,10 @@ Before publishing, the workflow runs ``check-page.mjs``, which serves
 ``web/`` the way GitHub Pages does, with no isolation headers, and loads
 each example in headless Chrome. An example passes when the page is
 isolated, through ``web/coi.js``, and its windows are shown and drawn
-with nothing thrown or panicking, in the page or its workers. Any
+with nothing thrown or panicking, in the page or its workers. Two more
+checks follow: that an address naming an example the page does not run
+shows no windows and says why, and that the service worker never gives
+the page a cached file the server has changed since. Any
 failure stops the run, and the site already published stays as it was.
 After publishing, the workflow deletes the build caches and uploads of
 the page that the next run will not need.

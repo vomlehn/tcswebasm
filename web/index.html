@@ -19,6 +19,15 @@
     /* Scaled down to fit the screen by fit() below, from its top left. */
     .window canvas { display: block; transform-origin: 0 0; }
     .window[hidden] { display: none; }
+    /* What src/lib.rs says where the address names no example it runs:
+       an error, orange, with a bar as well as the colour to mark it, and
+       its words in the darker orange that reads on white, or in the
+       orange itself on a dark page. */
+    #about.error { border-left: 6px solid #E69F00; padding-left: 10px;
+                   color: #A65300; font-weight: bold; }
+    @media (prefers-color-scheme: dark) {
+      #about.error { color: #E69F00; }
+    }
   </style>
 </head>
 <body>
@@ -39,9 +48,13 @@
     import init from "./pkg/tcs_webasm.js";
     // Long stacks, for a panic said in the console.
     Error.stackTraceLimit = 100;
-    // What the page runs, as src/lib.rs picks it from the address.
-    const example = new URLSearchParams(location.search).get("example");
+    // What the page runs, as src/lib.rs picks it from the address: the
+    // thermostat where it names none. Where it names one the page does not
+    // run, src/lib.rs replaces this with why nothing runs.
+    const example = new URLSearchParams(location.search).get("example") ??
+      "thermostat";
     const about = {
+      thermostat: "TCSpecial's thermostat, running in this page.",
       lander: "TCSpecial's lunar lander, running in this page: two " +
         "tcspecials fly it, one per axis. Fly it from tcs-sim's joystick, " +
         "or press Autoland; the ground station below sees it 1.3 s late, " +
@@ -59,8 +72,7 @@
       minimal: "TCSpecial's smallest configuration, running in this page: " +
         "one device, its telemetry going to the ground.",
     };
-    document.getElementById("about").textContent = about[example] ??
-      "TCSpecial's thermostat, running in this page.";
+    document.getElementById("about").textContent = about[example] ?? "";
     // Each window scaled down, never up, to fit the page's width; and on a
     // touch screen to fit the screen's height too, so that each window is
     // seen whole and the page scrolls from one to the next. A window that

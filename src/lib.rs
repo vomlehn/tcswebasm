@@ -340,19 +340,72 @@ const EXAMPLES: &[Example] = &[
 ///
 /// # Returns
 ///
-/// It, or the first where the address names none it runs.
-fn example() -> &'static Example {
+/// It, or the first where the address names none.
+///
+/// # Errors
+///
+/// What to show the reader in the page's place for its description, where
+/// the address names an example the page does not run, or names one more
+/// than once: rather than run another, which would look as though the page
+/// had run the wrong one.
+fn example() -> Result<&'static Example, String> {
     let search = web_sys::window()
         .and_then(|window| window.location().search().ok())
         .unwrap_or_default();
-    let asked = search
+    let mut asked = search
         .trim_start_matches('?')
         .split('&')
-        .find_map(|pair| pair.strip_prefix("example="));
+        .filter_map(|pair| pair.strip_prefix("example="));
+    let Some(name) = asked.next() else {
+        return Ok(&EXAMPLES[0]);
+    };
+    if asked.next().is_some() {
+        return Err(format!(
+            "The address names an example more than once, as \
+             \"example=\" twice: choose one from the links above, {}.",
+            names()
+        ));
+    }
     EXAMPLES
         .iter()
-        .find(|example| Some(example.name) == asked)
-        .unwrap_or(&EXAMPLES[0])
+        .find(|example| example.name == name)
+        .ok_or_else(|| {
+            format!(
+                "There is no example \"{name}\" here: choose one from the \
+                 links above, {}.",
+                names()
+            )
+        })
+}
+
+/// The names of the examples the page runs, for a message.
+///
+/// # Returns
+///
+/// Them, in the page's order, as a list in words: "a, b and c".
+fn names() -> String {
+    let names: Vec<&str> = EXAMPLES.iter().map(|e| e.name).collect();
+    match names.split_last() {
+        Some((last, [])) => last.to_string(),
+        Some((last, rest)) => format!("{} and {last}", rest.join(", ")),
+        None => String::new(),
+    }
+}
+
+/// Says in the page, in place of its description, why it runs nothing.
+///
+/// # Arguments
+///
+/// * `why` - What to say.
+fn refuse(why: &str) {
+    log::error!("{why}");
+    let about = web_sys::window()
+        .and_then(|window| window.document())
+        .and_then(|document| document.get_element_by_id("about"));
+    if let Some(about) = about {
+        about.set_text_content(Some(why));
+        about.set_class_name("error");
+    }
 }
 
 /// A canvas for a window to be drawn on, made as the window is: in a frame
@@ -411,12 +464,20 @@ fn windows() -> Result<(), String> {
 }
 
 /// Starts the page: the files, the windows, the programs, and the ground
-/// station of the example the address asks for, which starts the rest.
+/// station of the example the address asks for, which starts the rest; or,
+/// where it asks for one the page does not run, nothing but a message.
 #[wasm_bindgen(start)]
 pub fn start() {
     console_error_panic_hook::set_once();
     tcsos::browser::console::capture_page_output();
     let _ = console_log::init_with_level(log::Level::Info);
+    let example = match example() {
+        Ok(example) => example,
+        Err(why) => {
+            refuse(&why);
+            return;
+        }
+    };
     preload();
     if let Err(e) = windows() {
         log::error!("the windows cannot be drawn: {e}");
@@ -428,7 +489,6 @@ pub fn start() {
     tcsos::process::register("tcs-moc", tcs_moc);
     tcsos::process::register("lander-station", lander_station);
     tcsos::process::register("beacon", beacon);
-    let example = example();
     let [program, args @ ..] = example.command else {
         return;
     };

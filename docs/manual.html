@@ -394,7 +394,9 @@ most browsers, then <em>Console</em>).</li>
 <div class="section" id="what-runs">
 <h1>What runs</h1>
 <p>Six of tcspecial's examples, chosen by the page's address. The links at
-the top of the page switch between them.</p>
+the top of the page switch between them. An address naming an example
+the page does not run, or naming one twice, runs nothing: the page says
+so in place of the example's description, and lists the names it runs.</p>
 <table border="1" class="docutils">
 <caption>The examples the page runs</caption>
 <colgroup>
@@ -580,6 +582,18 @@ memory between its threads (see <a class="reference internal" href="#serving-it"
 the message stays, open the page in an ordinary window rather than a
 private one, or in another browser. The console may say why, on a line
 starting <tt class="docutils literal">coi.js:</tt>.</dd>
+<dt>The page shows no windows, and says <em>There is no example &quot;NAME&quot; here</em></dt>
+<dd>The address's <tt class="docutils literal"><span class="pre">?example=</span></tt> names an example the page does not run,
+often through a typing mistake or an old link. Pick one from the links
+at the top of the page; the message lists the names. <em>The address
+names an example more than once</em> means <tt class="docutils literal">example=</tt> appears twice in
+the address: keep one.</dd>
+<dt>The page looks like an older version of itself</dt>
+<dd>The page's service worker has the browser check each of the page's
+files with the server before using a cached copy, so a page published
+since it was last loaded is fetched whole (see <a class="reference internal" href="#serving-it">Serving it</a>). A
+browser that has not loaded the page since this was added still has
+the older service worker for one load: load the page again.</dd>
 <dt>The windows are there, but no readings arrive</dt>
 <dd>Nothing is enabled until you enable it. Press <strong>Connect</strong> in tcs-moc's
 window, <strong>Enable</strong> on each device in tcs-sim's, and <strong>Enable</strong> on each
@@ -677,7 +691,14 @@ GitHub Pages, still works: <tt class="docutils literal">web/coi.js</tt>, which t
 installs itself as the page's service worker and loads the page again
 through it, once; the service worker adds the two headers to everything
 the page and its workers fetch. Until then the page says it is setting
-up. A browser that refuses service workers, as some private windows do,
+up.</p>
+<p>The service worker also has the browser check each of the page's own
+files with the server before using a copy it cached: an unchanged file
+costs a short &quot;not modified&quot; answer. The files keep their names from one
+publication to the next, and GitHub Pages lets a browser keep each for
+ten minutes without checking, so without this a page published in that
+time could be put together from new files and old, such as a new
+<tt class="docutils literal">index.html</tt> with the WebAssembly from before. A browser that refuses service workers, as some private windows do,
 cannot run the page from such a server.</p>
 </div>
 <div class="section" id="publishing-it">
@@ -696,7 +717,10 @@ Before publishing, the workflow runs <tt class="docutils literal"><span class="p
 <tt class="docutils literal">web/</tt> the way GitHub Pages does, with no isolation headers, and loads
 each example in headless Chrome. An example passes when the page is
 isolated, through <tt class="docutils literal">web/coi.js</tt>, and its windows are shown and drawn
-with nothing thrown or panicking, in the page or its workers. Any
+with nothing thrown or panicking, in the page or its workers. Two more
+checks follow: that an address naming an example the page does not run
+shows no windows and says why, and that the service worker never gives
+the page a cached file the server has changed since. Any
 failure stops the run, and the site already published stays as it was.
 After publishing, the workflow deletes the build caches and uploads of
 the page that the next run will not need.</p>
